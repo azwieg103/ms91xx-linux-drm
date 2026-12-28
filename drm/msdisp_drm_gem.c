@@ -34,6 +34,7 @@
 #include <linux/shmem_fs.h>
 #include <linux/vmalloc.h>
 #include <linux/dma-buf.h>
+#include <linux/math64.h>
 #include <drm/drm_cache.h>
 
 #if KERNEL_VERSION(6, 13, 0) <= LINUX_VERSION_CODE
@@ -225,7 +226,7 @@ int msdisp_drm_dumb_create(struct drm_file *file, struct drm_device *dev, struct
 {
 	args->pitch = msdisp_drm_align_pitch(args->width, DIV_ROUND_UP(args->bpp, 8));
 
-	args->size = args->pitch * args->height;
+	args->size = mul_u32_u32(args->pitch, args->height);
 	return msdisp_drm_gem_create(file, dev, args->size, &args->handle);
 }
 

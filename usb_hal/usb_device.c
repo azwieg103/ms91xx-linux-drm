@@ -648,12 +648,12 @@ s32 ms9132_set_video_out_info(struct usb_device* udev, u8 index, u8 color, u16 w
 s32 ms9132_trigger_frame(struct usb_device* udev, u8 index, u8 delay)
 {
     struct ms9132_hid_video hid;
-  
+
+    memset(&hid, 0, sizeof(hid));
     hid.op = MS9132_HID_OP_VIDEO;
     hid.sub_op = MS9132_HID_SUBOP_VIDEO_TRIGGER_FRAME;
     hid.info.frame_index.index = index;
     hid.info.frame_index.delay = delay;
-    memset(&hid.info.frame_index.resv, 0, 4);
 
     return ms9132_hid_report(udev, 1, &hid, sizeof(hid));
 }
@@ -697,11 +697,11 @@ s32 ms9132_set_trans_mode(struct usb_device* udev, u8 mode, u8* param, u8 param_
 s32 ms9132_set_trans_enable(struct usb_device* udev, u8 enable)
 {
     struct ms9132_hid_video hid;
-    
+
+    memset(&hid, 0, sizeof(hid));
     hid.op = MS9132_HID_OP_VIDEO;
     hid.sub_op = MS9132_HID_SUBOP_VIDEO_TRANSFER;
     hid.info.transfer.trans = enable;
-    memset(&hid.info.transfer.resv, 0, 5);
 
     return ms9132_hid_report(udev, 1, &hid, sizeof(hid));
 }
@@ -766,11 +766,11 @@ s32 ms9132_set_screen_enable(struct usb_device* udev, u8 enable, u8 chip_id, u8 
 s32 ms9132_set_video_enable(struct usb_device* udev, u8 enable)
 {
     struct ms9132_hid_video hid;
-    
+
+    memset(&hid, 0, sizeof(hid));
     hid.op = MS9132_HID_OP_VIDEO;
     hid.sub_op = MS9132_HID_SUBOP_VIDEO_ENABLE;
     hid.info.enable.enable = enable;
-    memset(&hid.info.enable.resv, 0, 5);
 
     return ms9132_hid_report(udev, 1, &hid, sizeof(hid));
 }
@@ -778,12 +778,12 @@ s32 ms9132_set_video_enable(struct usb_device* udev, u8 enable)
 s32 ms9132_set_power_enable(struct usb_device* udev, u8 enable)
 {
     struct ms9132_hid_video hid;
-    
+
+    memset(&hid, 0, sizeof(hid));
     hid.op = MS9132_HID_OP_VIDEO;
     hid.sub_op = MS9132_HID_SUBOP_VIDEO_POWER;
     hid.info.power.on = enable;
     hid.info.power.data = 2;
-    memset(&hid.info.power.resv, 0, 4);
 
     return ms9132_hid_report(udev, 1, &hid, sizeof(hid));
 }
